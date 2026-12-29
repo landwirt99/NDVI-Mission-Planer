@@ -194,9 +194,6 @@ HTML = r"""<!DOCTYPE html>
         <input type="file" id="file-input" accept=".kml,.shp" multiple onchange="loadFiles(this.files)">
         KML oder SHP hier ablegen<br>oder klicken
       </div>
-      <button class="btn btn-secondary" onclick="loadSession(true)" style="margin-top:6px;font-size:0.8em;">
-        🔄 Gespeicherten Stand laden
-      </button>
     </div>
 
     <!-- Feld zeichnen -->
