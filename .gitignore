@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Ausgabe
+output/
+*.mission
+
+# Eigene Felder/Testdaten (nicht ins Repo)
+fields/
+*.kml
+!static/*.kml
+Field_*.kml
+Field_*.shp
+Field_*.dbf
+Field_*.prj
+Field_*.shx
+
+# Editor
+.vscode/
+.idea/
+*.swp

@@ -1,0 +1,23 @@
+{
+  "_comment": "Mapir Survey3W RGN Kamera-Profil fuer OpenDroneMap (--cameras Parameter)",
+  "_quelle": "Mapir Sensor-Spezifikationen: Sony Exmor R IMX117",
+  "_sensor": "6.2496 x 4.6872 mm, 1.55um Pixel",
+  "_linse": "Weitwinkel 87deg HFOV, f/2.8, 3.37mm Brennweite",
+  "_filter": "RGN: Rot 660nm / Gruen 550nm / NIR 850nm",
+  "_gsd": "4.60 cm/px @ 100m AGL",
+  "_odm_befehl": "odm --cameras cameras_mapir_survey3w_rgn.json ...",
+  "MAPIR Survey3W RGN v2": {
+    "projection_type": "brown",
+    "width": 4032,
+    "height": 3024,
+    "focal_x": 0.5392,
+    "focal_y": 0.5392,
+    "c_x": 0.0,
+    "c_y": 0.0,
+    "k1": -0.0016,
+    "k2": 0.0003,
+    "p1": 0.0,
+    "p2": 0.0,
+    "k3": 0.0
+  }
+}

@@ -1,0 +1,9 @@
+services:
+  ndvi-planner:
+    build: .
+    container_name: ndvi-mission-planner
+    ports:
+      - "8742:8742"
+    volumes:
+      - ./output:/app/output
+    restart: unless-stopped
