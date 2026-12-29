@@ -113,6 +113,13 @@ HTML = r"""<!DOCTYPE html>
     display: flex; flex-direction: column; flex-shrink: 0;
   }
   #field-drawer.open { width: 300px; min-width: 300px; }
+  #field-drawer-footer {
+    flex-shrink: 0; display: flex; flex-direction: column; gap: 4px;
+    padding: 10px 14px; background: #16213e; border-top: 1px solid #0f3460;
+    box-shadow: 0 -4px 12px rgba(0,0,0,0.35);
+  }
+  #field-drawer-footer:empty { display: none; }
+  #field-drawer-footer .btn { font-size: 0.85em; padding: 7px; margin-top: 0; }
   #field-drawer-header {
     display: flex; align-items: center; justify-content: space-between;
     padding: 12px 14px; background: #0f3460; flex-shrink: 0;
@@ -342,6 +349,7 @@ HTML = r"""<!DOCTYPE html>
     <span class="drawer-close" onclick="closeDrawer()">✕</span>
   </div>
   <div id="field-drawer-body"></div>
+  <div id="field-drawer-footer"></div>
 </div>
 
 <div style="position:relative; flex:1; display:flex; flex-direction:column; min-height:0;">
@@ -890,15 +898,6 @@ function openDrawer(i) {
   document.getElementById('field-drawer-title').textContent = f.name;
 
   document.getElementById('field-drawer-body').innerHTML = `
-    <div style="border-bottom:1px solid #0f3460;margin-bottom:6px;padding-bottom:10px;display:flex;flex-direction:column;gap:4px;">
-      <button class="btn btn-primary" onclick="zoomToField(${i})">🔍 Zoom auf Feld</button>
-      <input type="file" id="replace-boundary-${i}" accept=".kml,.shp" style="display:none"
-        onchange="replaceBoundary(${i}, this.files); this.value=''">
-      <button class="btn btn-secondary" onclick="document.getElementById('replace-boundary-${i}').click()">🗺 Grenze ersetzen (KML/SHP)</button>
-      <button class="btn btn-secondary" onclick="downloadFieldMission(${i})" ${!lastResults?'disabled':''}>⬇ .mission herunterladen</button>
-      <button class="btn btn-secondary" style="color:#aaa;" onclick="resetFieldParams(${i}); openDrawer(${i})">↺ Standard wiederherstellen</button>
-    </div>
-
     <label>Feldname</label>
     <input type="text" value="${f.name}" oninput="updateFieldName(${i}, this.value); document.getElementById('field-drawer-title').textContent=this.value;">
 
@@ -984,6 +983,15 @@ function openDrawer(i) {
 
   `;
 
+  document.getElementById('field-drawer-footer').innerHTML = `
+      <button class="btn btn-primary" onclick="zoomToField(${i})">🔍 Zoom auf Feld</button>
+      <input type="file" id="replace-boundary-${i}" accept=".kml,.shp" style="display:none"
+        onchange="replaceBoundary(${i}, this.files); this.value=''">
+      <button class="btn btn-secondary" onclick="document.getElementById('replace-boundary-${i}').click()">🗺 Grenze ersetzen (KML/SHP)</button>
+      <button class="btn btn-secondary" onclick="downloadFieldMission(${i})" ${!lastResults?'disabled':''}>⬇ .mission herunterladen</button>
+      <button class="btn btn-secondary" style="color:#aaa;" onclick="resetFieldParams(${i}); openDrawer(${i})">↺ Standard wiederherstellen</button>
+  `;
+
   document.getElementById('field-drawer').classList.add('open');
   filterLayersForField(i);
   updateButtons();
@@ -992,6 +1000,7 @@ function openDrawer(i) {
 
 function closeDrawer() {
   document.getElementById('field-drawer').classList.remove('open');
+  document.getElementById('field-drawer-footer').innerHTML = '';
   drawerFieldIdx = null;
   updateButtons();
   map.invalidateSize();
