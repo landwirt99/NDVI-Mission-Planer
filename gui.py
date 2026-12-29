@@ -890,6 +890,15 @@ function openDrawer(i) {
   document.getElementById('field-drawer-title').textContent = f.name;
 
   document.getElementById('field-drawer-body').innerHTML = `
+    <div style="border-bottom:1px solid #0f3460;margin-bottom:6px;padding-bottom:10px;display:flex;flex-direction:column;gap:4px;">
+      <button class="btn btn-primary" onclick="zoomToField(${i})">🔍 Zoom auf Feld</button>
+      <input type="file" id="replace-boundary-${i}" accept=".kml,.shp" style="display:none"
+        onchange="replaceBoundary(${i}, this.files); this.value=''">
+      <button class="btn btn-secondary" onclick="document.getElementById('replace-boundary-${i}').click()">🗺 Grenze ersetzen (KML/SHP)</button>
+      <button class="btn btn-secondary" onclick="downloadFieldMission(${i})" ${!lastResults?'disabled':''}>⬇ .mission herunterladen</button>
+      <button class="btn btn-secondary" style="color:#aaa;" onclick="resetFieldParams(${i}); openDrawer(${i})">↺ Standard wiederherstellen</button>
+    </div>
+
     <label>Feldname</label>
     <input type="text" value="${f.name}" oninput="updateFieldName(${i}, this.value); document.getElementById('field-drawer-title').textContent=this.value;">
 
@@ -973,14 +982,6 @@ function openDrawer(i) {
 
     ${fieldResultHtml(i)}
 
-    <div style="border-top:1px solid #0f3460;margin-top:12px;padding-top:10px;display:flex;flex-direction:column;gap:6px;">
-      <button class="btn btn-primary" onclick="zoomToField(${i})">🔍 Zoom auf Feld</button>
-      <input type="file" id="replace-boundary-${i}" accept=".kml,.shp" style="display:none"
-        onchange="replaceBoundary(${i}, this.files); this.value=''">
-      <button class="btn btn-secondary" onclick="document.getElementById('replace-boundary-${i}').click()">🗺 Grenze ersetzen (KML/SHP)</button>
-      <button class="btn btn-secondary" onclick="downloadFieldMission(${i})" ${!lastResults?'disabled':''}>⬇ .mission herunterladen</button>
-      <button class="btn btn-secondary" style="color:#aaa;" onclick="resetFieldParams(${i}); openDrawer(${i})">↺ Standard wiederherstellen</button>
-    </div>
   `;
 
   document.getElementById('field-drawer').classList.add('open');
