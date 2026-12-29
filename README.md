@@ -197,7 +197,7 @@ Das Dockerfile installiert `numpy` und `Pillow` für die DGM1-Höhendaten. Ohne 
 
 ## Lizenz
 
-MIT, siehe [`LICENSE`](LICENSE).
+Dieses Programm ist freie Software: Du kannst es unter den Bedingungen der **GNU General Public License Version 3** (oder, nach deiner Wahl, einer späteren Version) weitergeben und/oder ändern, siehe [`LICENSE`](LICENSE). Es wird ohne jede Gewährleistung verbreitet.
 
-Mitgelieferte Bibliotheken in `static/`: [Leaflet](https://leafletjs.com) (BSD-2-Clause) und [Leaflet.draw](https://github.com/Leaflet/Leaflet.draw) (MIT).
+Mitgelieferte Bibliotheken in `static/`: [Leaflet](https://leafletjs.com) (BSD-2-Clause) und [Leaflet.draw](https://github.com/Leaflet/Leaflet.draw) (MIT). Beide sind mit der GPL kompatibel und behalten ihre eigenen Lizenzen.
 Höhendaten Mecklenburg-Vorpommern: © GeoBasis-DE/M-V (CC BY 4.0). Kartenkacheln: Esri, OpenStreetMap, OpenTopoMap – jeweils mit eigenen Nutzungsbedingungen.
