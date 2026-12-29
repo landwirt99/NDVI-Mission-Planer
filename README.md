@@ -21,6 +21,19 @@ KML/SHP-Felder rein, INAV-`.mission`-Dateien raus.
 - 📦 Export: INAV `.mission` (XML), KML-Vorschau, ZIP mit allen Missionen
 - 📸 `geotag_photos.py`: Georeferenzierung von Fotos mit Blackbox-Log
 
+## Screenshots
+
+Beispielfeld `Feld_19` (62,8 ha).
+
+| | |
+|---|---|
+| ![Übersicht](docs/screenshots/01_uebersicht_konstante_hoehe.jpg) | ![Geländefolge mit Höhenprofil](docs/screenshots/02_gelaendefolge_hoehenprofil.jpg) |
+| Route, Kameraabdeckung und Ergebnis (konstante Höhe) | Geländefolge mit Höhenprofil und Wegpunkt-Nummern |
+| ![Höhenkarte](docs/screenshots/04_hoehenkarte_esri_topo.jpg) | ![Streifenwinkel manuell](docs/screenshots/07_manuell_90grad.jpg) |
+| Basemap „Höhenkarte (Esri Topo)“ | Streifenwinkel manuell (90° = O↔W) |
+
+Weitere Ansichten: [Parameter-Tab](docs/screenshots/03_parameter_tab.jpg), [OpenTopoMap](docs/screenshots/05_opentopomap_uebersicht.jpg), [Kürzeste Strecke](docs/screenshots/06_kuerzeste_strecke.jpg).
+
 ## Kamera
 
 Optimiert für **Mapir Survey3W RGN** (Red 660 nm / Green 550 nm / NIR 850 nm). Die lange Bildseite liegt parallel zur Flugrichtung.
