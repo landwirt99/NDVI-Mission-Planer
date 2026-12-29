@@ -975,6 +975,9 @@ function openDrawer(i) {
 
     <div style="border-top:1px solid #0f3460;margin-top:12px;padding-top:10px;display:flex;flex-direction:column;gap:6px;">
       <button class="btn btn-primary" onclick="zoomToField(${i})">🔍 Zoom auf Feld</button>
+      <input type="file" id="replace-boundary-${i}" accept=".kml,.shp" style="display:none"
+        onchange="replaceBoundary(${i}, this.files); this.value=''">
+      <button class="btn btn-secondary" onclick="document.getElementById('replace-boundary-${i}').click()">🗺 Grenze ersetzen (KML/SHP)</button>
       <button class="btn btn-secondary" onclick="downloadFieldMission(${i})" ${!lastResults?'disabled':''}>⬇ .mission herunterladen</button>
       <button class="btn btn-secondary" style="color:#aaa;" onclick="resetFieldParams(${i}); openDrawer(${i})">↺ Standard wiederherstellen</button>
     </div>
@@ -1335,6 +1338,50 @@ function renderFieldPolygons() {
     const allCoords = fields.flatMap(f => f.coords.map(c => [c[1], c[0]]));
     map.fitBounds(L.latLngBounds(allCoords).pad(0.05));
   }
+}
+
+function replaceBoundary(i, fileList) {
+  const file = fileList && fileList[0];
+  const f = fields[i];
+  if (!file || !f) return;
+  const formData = new FormData();
+  formData.append('file', file, file.name);
+  fetch('/upload', { method: 'POST', body: formData })
+    .then(r => r.json())
+    .then(data => {
+      if (data.error) { log('❌ ' + data.error); return; }
+      if (!data.fields || data.fields.length === 0) { log('❌ Keine Grenze in der Datei gefunden'); return; }
+      // Bei mehreren Polygonen das gleichnamige nehmen, sonst das erste
+      const nf = data.fields.find(x => x.name === f.name) || data.fields[0];
+      if (data.fields.length > 1) log(`⚠ ${data.fields.length} Flächen in der Datei – verwendet: "${nf.name}"`);
+      const oldHa = polygonAreaHa(f.coords);
+      // Nur Geometrie tauschen – Name, Parameter, Startpunkt und Farbe bleiben
+      f.coords = nf.coords;
+      f.nullspur_angle = nf.nullspur_angle;
+      // Altes Ergebnis ist ungültig
+      if (lastResults && lastResults.results) {
+        lastResults.results = lastResults.results.filter(r => r.name !== f.name);
+        if (lastResults.results.length === 0) {
+          lastResults = null;
+          document.getElementById('stats-box').innerHTML = '';
+          document.getElementById('download-card').style.display = 'none';
+        }
+      }
+      // Startpunkt prüfen: weit von der neuen Grenze entfernt?
+      let sp = '';
+      if (f.start_point) {
+        const m_lat = 111320, m_lon = 111320 * Math.cos(f.start_point.lat * Math.PI / 180);
+        const dmin = Math.min(...f.coords.map(c => Math.hypot((c[0]-f.start_point.lon)*m_lon, (c[1]-f.start_point.lat)*m_lat)));
+        if (dmin > 300) sp = ` ⚠ Startpunkt ist ${Math.round(dmin)} m von der neuen Grenze entfernt – prüfen`;
+      }
+      filterLayersForField(drawerFieldIdx);
+      renderFieldList();
+      openDrawer(i);
+      zoomToField(i);
+      saveSession(true);
+      log(`🗺 Grenze von "${f.name}" ersetzt (${oldHa.toFixed(1)} → ${polygonAreaHa(f.coords).toFixed(1)} ha), Parameter und Startpunkt bleiben – bitte neu berechnen.${sp}`);
+    })
+    .catch(err => log('❌ Upload-Fehler: ' + err));
 }
 
 function zoomToField(i) {
