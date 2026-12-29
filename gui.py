@@ -556,6 +556,7 @@ function confirmDrawnField() {
     color:          color,
     start_point:    null,
   });
+  sortFields();
 
   // Zeichnungs-Layer aufräumen
   drawLayer.clearLayers();
@@ -842,7 +843,7 @@ function loadFiles(files) {
             const color = COLORS[(fields.length + i) % COLORS.length];
             fields.push({ ...f, color });
           });
-          fields.sort((a, b) => a.name.localeCompare(b.name, 'de'));
+          sortFields();
           renderFieldList();
           renderFieldPolygons();
           updateButtons();
@@ -899,7 +900,7 @@ function openDrawer(i) {
 
   document.getElementById('field-drawer-body').innerHTML = `
     <label>Feldname</label>
-    <input type="text" value="${f.name}" oninput="updateFieldName(${i}, this.value); document.getElementById('field-drawer-title').textContent=this.value;">
+    <input type="text" value="${f.name}" oninput="updateFieldName(${i}, this.value); document.getElementById('field-drawer-title').textContent=this.value;" onchange="fieldNameDone()">
 
     <label>Flughöhe (m)</label>
     <div class="range-row">
@@ -1099,8 +1100,26 @@ function renderFieldList() {
   }
 }
 
+function sortFields() {
+  // Alphabetisch sortieren; Index des offenen Drawers bleibt am selben Feld
+  const cur = drawerFieldIdx !== null ? fields[drawerFieldIdx] : null;
+  const before = fields.slice();
+  fields.sort((a, b) => a.name.localeCompare(b.name, 'de'));
+  if (cur) drawerFieldIdx = fields.indexOf(cur);
+  const changed = fields.some((f, k) => f !== before[k]);
+  // Drawer-Handler enthalten den Index -> bei geänderter Reihenfolge neu aufbauen
+  if (changed && drawerFieldIdx !== null) openDrawer(drawerFieldIdx);
+  return changed;
+}
+
 function updateFieldName(i, val) {
   fields[i].name = val;
+  saveSession();
+}
+
+function fieldNameDone() {
+  if (!sortFields()) return;
+  renderFieldList();
   saveSession();
 }
 
