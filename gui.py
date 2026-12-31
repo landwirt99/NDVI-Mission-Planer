@@ -1392,7 +1392,8 @@ function replaceBoundary(i, fileList) {
       const oldHa = polygonAreaHa(f.coords);
       // Nur Geometrie tauschen – Name, Parameter, Startpunkt und Farbe bleiben
       f.coords = nf.coords;
-      f.nullspur_angle = nf.nullspur_angle;
+      // Nullspur nur überschreiben, wenn die neue Datei eine enthält
+      if (nf.nullspur_angle != null) f.nullspur_angle = nf.nullspur_angle;
       // Altes Ergebnis ist ungültig
       if (lastResults && lastResults.results) {
         lastResults.results = lastResults.results.filter(r => r.name !== f.name);
