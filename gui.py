@@ -945,6 +945,13 @@ function openDrawer(i) {
       <option value="longest"${ angleMode==='longest'? 'selected':''}>Längste Kante</option>
       <option value="manual" ${ angleMode==='manual' ? 'selected':''}>Manuell</option>
     </select>
+    ${(() => {
+      const eff = angleMode || document.getElementById('angle-mode').value;
+      if (eff !== 'auto' && eff !== 'nullspur') return '';
+      return f.nullspur_angle == null
+        ? '<div style="font-size:0.76em;color:#ffaa00;margin-top:3px;">⚠ Dieses Feld hat keine Nullspur – es wird die Strecken-optimierte Richtung verwendet. Mit „Grenze ersetzen“ die KML neu laden, um die Nullspur zu übernehmen.</div>'
+        : `<div style="font-size:0.76em;color:#888;margin-top:3px;">Nullspur: ${(+f.nullspur_angle).toFixed(1)}°</div>`;
+    })()}
     <div id="drawer-angle-manual" style="display:${isManual?'block':'none'};margin-top:4px;">
       <input type="number" min="0" max="179" value="${p.angle_val || '90'}" placeholder="0–179°"
         oninput="updateFieldParam(${i},'angle_val',this.value)">
@@ -1344,7 +1351,6 @@ function finishEdit(save) {
     let coords = editPts.map(p => [p.lng, p.lat]);
     coords.push(coords[0]);  // Polygon schließen
     fields[editingFieldIdx].coords = coords;
-    fields[editingFieldIdx].nullspur_angle = null;
     log(`✅ Feldgrenze "${fields[editingFieldIdx].name}" gespeichert (${editPts.length} Punkte)`);
     renderFieldList();
     renderFieldPolygons();
